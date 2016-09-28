@@ -40,4 +40,12 @@ gcc split-appended-dtb.c -o split-appended-dtb
 cat Image.gz dtb* > Image.gz-dtb
 ```
 
-Now you have a working kernel in arch/arm64/boot/Image.gz-dtb
+Now you have a working kernel in `arch/arm64/boot/Image.gz-dtb` and can boot it like this:
+
+```
+#boot into fastboot mode
+adb reboot-bootloader
+
+#boot the kernel
+sudo fastboot boot Image.gz-dtb
+```
