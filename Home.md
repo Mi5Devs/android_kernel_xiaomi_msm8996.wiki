@@ -26,4 +26,23 @@ make -j8
 ```
 
 Outputs will be in `./arch/arm64/boot`.
+To be able to boot you need to append the correct "dtb" files to the kernel. Get the dtbs from the stock kernel:
+
+```
+cd arch/arm64/boot
+
+#download stock kernel
+wget https://raw.githubusercontent.com/Mi5Devs/android_device_xiaomi_gemini/cm-13.0/prebuilt/zImage
+
+#extract the dtbs from stock kernel
+wget https://raw.githubusercontent.com/dianlujitao/split-appended-dtb/master/split-appended-dtb.c
+gcc split-appended-dtb.c -o split-appended-dtb
+./split-appended-dtb zImage
+
+#cat them together
+cat Image.gz dtb* > Image.gz-dtb
+```
+
+Now you have a working kernel in arch/arm64/boot/Image.gz-dtb
+
 Unfortunately the kernel does not boot with MIUI 8.x bootloader, so you will need a device with MIUI 7.x. 
