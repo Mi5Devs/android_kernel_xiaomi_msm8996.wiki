@@ -1,8 +1,14 @@
+You will need a Linux machine with any major distribution (Debian or any of the forks, Fedora, ArchLinux). 
+
+For ArchLinux you will need the following packages:
+```
+sudo pacman -S base-devel git python2 bc --needed
+```
 
 Once you have installed the needed packages you can build it like this:
 
 ```
-#clone the kernel
+#clone the kernel, use branch "staging/cm-13.0-split_and_clean"
 git clone https://github.com/Mi5Devs/android_kernel_xiaomi_msm8996 -b staging/cm-13.0-split_and_clean
 cd android_kernel_xiaomi_msm8996
 
@@ -10,7 +16,7 @@ cd android_kernel_xiaomi_msm8996
 git clone https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/
 
 #use the prebuilt toolchain
-export PATH=$(pwd)/aarch64-linux-android-4.9/bin/:$PATH
+export PATH=$PWD/aarch64-linux-android-4.9/bin/:$PATH
 export CROSS_COMPILE=aarch64-linux-android-
 
 export ARCH=arm64
